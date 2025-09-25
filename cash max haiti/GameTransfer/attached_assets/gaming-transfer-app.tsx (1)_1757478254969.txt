@@ -1,0 +1,794 @@
+import React, { useState } from 'react';
+import { 
+  Gamepad2, RefreshCw, Send, Globe, DollarSign, Users, TrendingUp, Star, Shield, Clock, CheckCircle, 
+  ArrowRightLeft, User, Bell, History, HelpCircle, Phone, Mail, Search, MessageSquare, QrCode,
+  Home, Menu, X, Plus, Download, Eye
+} from 'lucide-react';
+
+const CashMaxHaitiApp = () => {
+  const [currentPage, setCurrentPage] = useState('home');
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
+  const [selectedService, setSelectedService] = useState(null);
+  
+  const user = { name: 'Jean Baptiste', balance: 15420.50, verified: true };
+  
+  const transactions = [
+    { id: 1, type: 'gaming', game: 'Free Fire', amount: 500, status: 'completed', date: '2024-09-08 14:30', fee: 25 },
+    { id: 2, type: 'exchange', from: 'Moncash', to: 'Natcash', amount: 2500, status: 'completed', date: '2024-09-08 12:15', fee: 62.5 },
+    { id: 3, type: 'transfer', method: 'Zelle', recipient: 'Marie Joseph', amount: 8500, status: 'pending', date: '2024-09-08 10:45', fee: 212.5 }
+  ];
+
+  const transferMethods = [
+    { 
+      id: 'zelle', 
+      name: 'Zelle', 
+      logo: '💸', 
+      fee: '2.5%', 
+      time: '2-5 min', 
+      popular: true,
+      description: 'Transfert rapid ak Zelle nan USA'
+    },
+    { 
+      id: 'cashapp', 
+      name: 'Cash App', 
+      logo: '💚', 
+      fee: '2.8%', 
+      time: '3-10 min', 
+      popular: true,
+      description: 'Resevwa lajan nan Cash App ou a'
+    },
+    { 
+      id: 'cam', 
+      name: 'CAM Transfer', 
+      logo: '🏦', 
+      fee: '1.5%', 
+      time: '1-5 min', 
+      popular: true,
+      description: 'CAM ak ajans yo nan Ayiti'
+    },
+    { 
+      id: 'unitransfer', 
+      name: 'Uni-Transfer', 
+      logo: '🚀', 
+      fee: '2%', 
+      time: '5-15 min', 
+      popular: true,
+      description: 'Rezo Uni-Transfer mondyal'
+    }
+  ];
+
+  const gameCategories = [
+    { id: 1, name: 'Battle Royale', games: ['Free Fire', 'PUBG Mobile', 'Call of Duty Mobile'], icon: '🔫', popular: true },
+    { id: 2, name: 'MOBA', games: ['Mobile Legends', 'Arena of Valor'], icon: '⚔️', popular: true },
+    { id: 3, name: 'Casual', games: ['Roblox', 'Minecraft'], icon: '🎯', popular: true }
+  ];
+
+  const renderHeader = () => (
+    <header className="bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="flex justify-between items-center h-16">
+          <div className="flex items-center space-x-3">
+            <div className="w-10 h-10 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
+              <DollarSign className="w-6 h-6" />
+            </div>
+            <div>
+              <h1 className="text-xl font-bold">CashMax Haiti</h1>
+              <p className="text-xs opacity-75">Gaming • Echanj • Transfert</p>
+            </div>
+          </div>
+
+          <nav className="hidden md:flex space-x-1">
+            {[
+              { id: 'home', label: 'Akèy', icon: Home },
+              { id: 'gaming', label: 'Gaming', icon: Gamepad2 },
+              { id: 'exchange', label: 'Echanj', icon: RefreshCw },
+              { id: 'transfer', label: 'Transfert', icon: Globe },
+              { id: 'history', label: 'Istwa', icon: History }
+            ].map((nav) => (
+              <button
+                key={nav.id}
+                onClick={() => setCurrentPage(nav.id)}
+                className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-all ${
+                  currentPage === nav.id 
+                    ? 'bg-white bg-opacity-20 shadow-sm' 
+                    : 'hover:bg-white hover:bg-opacity-10'
+                }`}
+              >
+                <nav.icon className="w-4 h-4" />
+                <span className="font-medium">{nav.label}</span>
+              </button>
+            ))}
+          </nav>
+
+          <div className="flex items-center space-x-4">
+            <div className="hidden md:flex items-center space-x-3">
+              <Bell className="w-5 h-5 cursor-pointer hover:scale-110 transition-transform" />
+              <div className="text-right">
+                <p className="text-sm font-semibold">{user.name}</p>
+                <p className="text-xs opacity-75">HTG {user.balance.toLocaleString()}</p>
+              </div>
+              <div className="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                <User className="w-4 h-4" />
+              </div>
+            </div>
+            
+            <button 
+              className="md:hidden"
+              onClick={() => setShowMobileMenu(!showMobileMenu)}
+            >
+              {showMobileMenu ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+
+        {showMobileMenu && (
+          <div className="md:hidden py-4 border-t border-white border-opacity-10">
+            <div className="flex flex-col space-y-2">
+              {[
+                { id: 'home', label: 'Akèy', icon: Home },
+                { id: 'gaming', label: 'Gaming', icon: Gamepad2 },
+                { id: 'exchange', label: 'Echanj', icon: RefreshCw },
+                { id: 'transfer', label: 'Transfert', icon: Globe },
+                { id: 'history', label: 'Istwa', icon: History }
+              ].map((nav) => (
+                <button
+                  key={nav.id}
+                  onClick={() => {
+                    setCurrentPage(nav.id);
+                    setShowMobileMenu(false);
+                  }}
+                  className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-all ${
+                    currentPage === nav.id 
+                      ? 'bg-white bg-opacity-20' 
+                      : 'hover:bg-white hover:bg-opacity-10'
+                  }`}
+                >
+                  <nav.icon className="w-4 h-4" />
+                  <span>{nav.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </header>
+  );
+
+  const renderHomePage = () => (
+    <div className="space-y-8">
+      <div className="bg-gradient-to-r from-green-500 to-blue-500 text-white p-6 rounded-xl shadow-lg">
+        <div className="flex justify-between items-start mb-4">
+          <div>
+            <p className="text-green-100 text-sm">💰 Balans Total Ou a</p>
+            <h2 className="text-3xl font-bold">HTG {user.balance.toLocaleString()}</h2>
+            <p className="text-sm opacity-80 mt-1">Dènye ajou: Jodi a 2:30 PM</p>
+          </div>
+          <div className="flex items-center space-x-2">
+            {user.verified && <Shield className="w-5 h-5 text-green-300" />}
+            <span className="text-xs bg-white bg-opacity-20 px-2 py-1 rounded-full">Verifye</span>
+          </div>
+        </div>
+        <div className="flex space-x-3">
+          <button className="flex-1 bg-white bg-opacity-20 py-3 rounded-lg font-semibold hover:bg-white hover:bg-opacity-30 transition-colors">
+            <Plus className="w-4 h-4 inline mr-2" />
+            Ajoute Kòb
+          </button>
+          <button className="flex-1 bg-white bg-opacity-20 py-3 rounded-lg font-semibold hover:bg-white hover:bg-opacity-30 transition-colors">
+            <Send className="w-4 h-4 inline mr-2" />
+            Retire Kòb
+          </button>
+        </div>
+      </div>
+
+      <div className="bg-white rounded-xl shadow-sm p-4 border-l-4 border-blue-500">
+        <div className="flex items-center justify-between mb-2">
+          <h3 className="font-semibold text-gray-800">📈 Estatistik Live</h3>
+          <span className="text-xs bg-green-100 text-green-600 px-2 py-1 rounded-full">
+            🟢 Live
+          </span>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="text-center">
+            <div className="text-2xl font-bold text-blue-600">$2.1M</div>
+            <div className="text-xs text-gray-500">Volim Jodi a</div>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl font-bold text-green-600">8,450</div>
+            <div className="text-xs text-gray-500">Tranzaksyon Aktif</div>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl font-bold text-purple-600">₺113.50</div>
+            <div className="text-xs text-gray-500">USD/HTG Live</div>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl font-bold text-orange-600">45,200</div>
+            <div className="text-xs text-gray-500">Itilizatè Konekte</div>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {[
+          { 
+            id: 'gaming', 
+            title: 'Gaming Top-up', 
+            icon: Gamepad2, 
+            color: 'from-purple-500 to-pink-500', 
+            desc: '500+ jwèt',
+            badge: '🔥 Popilè'
+          },
+          { 
+            id: 'exchange', 
+            title: 'Echanj Rapid', 
+            icon: RefreshCw, 
+            color: 'from-blue-500 to-cyan-500', 
+            desc: '2% komisyon',
+            badge: '⚡ 2 min'
+          },
+          { 
+            id: 'transfer', 
+            title: 'Transfert Global', 
+            icon: Globe, 
+            color: 'from-green-500 to-emerald-500', 
+            desc: '12+ metòd',
+            badge: '🌟 Nouvo'
+          },
+          { 
+            id: 'history', 
+            title: 'Istwa', 
+            icon: History, 
+            color: 'from-orange-500 to-red-500', 
+            desc: 'Tout tranzaksyon',
+            badge: '📊 Detaye'
+          }
+        ].map((action) => (
+          <button
+            key={action.id}
+            onClick={() => setCurrentPage(action.id)}
+            className="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all group transform hover:scale-105"
+          >
+            <div className="relative">
+              <div className={`bg-gradient-to-r ${action.color} text-white p-3 rounded-lg inline-flex mb-3 group-hover:scale-110 transition-transform`}>
+                <action.icon className="w-8 h-8" />
+              </div>
+              <span className="absolute -top-1 -right-1 text-xs bg-red-500 text-white px-1.5 py-0.5 rounded-full">
+                {action.badge}
+              </span>
+            </div>
+            <h3 className="font-semibold text-gray-800 mb-1">{action.title}</h3>
+            <p className="text-sm text-gray-500">{action.desc}</p>
+          </button>
+        ))}
+      </div>
+
+      <div className="bg-white rounded-xl shadow-sm p-6">
+        <div className="flex justify-between items-center mb-6">
+          <h3 className="text-xl font-semibold">⚡ Aktivite Resan</h3>
+          <button 
+            onClick={() => setCurrentPage('history')}
+            className="text-blue-600 hover:text-blue-800 font-medium"
+          >
+            Wè Tout →
+          </button>
+        </div>
+        <div className="space-y-4">
+          {transactions.map((transaction) => (
+            <div key={transaction.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+              <div className="flex items-center space-x-3">
+                <div className={`p-2 rounded-lg ${
+                  transaction.type === 'gaming' ? 'bg-purple-100 text-purple-600' :
+                  transaction.type === 'exchange' ? 'bg-blue-100 text-blue-600' :
+                  'bg-green-100 text-green-600'
+                }`}>
+                  {transaction.type === 'gaming' ? <Gamepad2 className="w-4 h-4" /> :
+                   transaction.type === 'exchange' ? <RefreshCw className="w-4 h-4" /> :
+                   <Globe className="w-4 h-4" />}
+                </div>
+                <div>
+                  <p className="font-medium">
+                    {transaction.type === 'gaming' ? transaction.game :
+                     transaction.type === 'exchange' ? `${transaction.from} → ${transaction.to}` :
+                     `${transaction.method} → ${transaction.recipient}`}
+                  </p>
+                  <p className="text-sm text-gray-500">{transaction.date}</p>
+                </div>
+              </div>
+              <div className="text-right">
+                <p className="font-semibold">HTG {transaction.amount.toLocaleString()}</p>
+                <span className={`text-xs px-2 py-1 rounded-full ${
+                  transaction.status === 'completed' ? 'bg-green-100 text-green-600' :
+                  transaction.status === 'pending' ? 'bg-yellow-100 text-yellow-600' :
+                  'bg-red-100 text-red-600'
+                }`}>
+                  {transaction.status === 'completed' ? 'Konplè' :
+                   transaction.status === 'pending' ? 'An Kous' : 'Echwe'}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white p-6 rounded-xl">
+        <h3 className="text-xl font-bold mb-2">🎉 Ofrè Espesyal!</h3>
+        <p className="mb-4">Premye 3 transfert yo ak 0% komisyon pou itilizatè nouvo yo</p>
+        <button className="bg-white text-purple-600 px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+          Pwofite Kounye a
+        </button>
+      </div>
+    </div>
+  );
+
+  const renderGamingPage = () => (
+    <div className="space-y-6">
+      <div className="flex justify-between items-center">
+        <h2 className="text-2xl font-bold">Gaming Top-up</h2>
+        <div className="flex items-center space-x-2">
+          <Search className="w-5 h-5 text-gray-400" />
+          <input 
+            type="text" 
+            placeholder="Chèche jwèt..."
+            className="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+      </div>
+
+      <div className="bg-gradient-to-r from-purple-500 to-pink-500 text-white p-6 rounded-xl">
+        <h3 className="text-xl font-semibold mb-4">Jwèt Pi Popilè Yo</h3>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {['Free Fire', 'PUBG Mobile', 'Mobile Legends', 'Roblox'].map((game, index) => (
+            <button 
+              key={index} 
+              className="bg-white bg-opacity-20 p-4 rounded-lg hover:bg-white hover:bg-opacity-30 transition-colors"
+              onClick={() => setSelectedService({type: 'gaming', game})}
+            >
+              <div className="text-2xl mb-2">🎮</div>
+              <p className="font-semibold text-sm">{game}</p>
+              <p className="text-xs opacity-75">Top-up rapid</p>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid md:grid-cols-2 gap-6">
+        {gameCategories.map((category) => (
+          <div key={category.id} className="bg-white rounded-xl shadow-sm p-6 hover:shadow-md transition-shadow">
+            <div className="flex items-center space-x-3 mb-4">
+              <div className="text-3xl">{category.icon}</div>
+              <div>
+                <h3 className="text-lg font-semibold">{category.name}</h3>
+                {category.popular && <span className="text-xs bg-red-100 text-red-600 px-2 py-1 rounded-full">Popilè</span>}
+              </div>
+            </div>
+            <div className="space-y-2">
+              {category.games.map((game, index) => (
+                <button 
+                  key={index}
+                  className="w-full text-left p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                  onClick={() => setSelectedService({type: 'gaming', game})}
+                >
+                  <div className="flex justify-between items-center">
+                    <span className="font-medium">{game}</span>
+                    <span className="text-sm text-green-600">5-15% komisyon</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {selectedService?.type === 'gaming' && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-xl max-w-md w-full p-6">
+            <div className="flex justify-between items-center mb-6">
+              <h3 className="text-xl font-semibold">{selectedService.game} Top-up</h3>
+              <button onClick={() => setSelectedService(null)}>
+                <X className="w-6 h-6 text-gray-500" />
+              </button>
+            </div>
+            
+            <form className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium mb-2">User ID oswa Kont</label>
+                <input type="text" className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Antre User ID ou a" />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium mb-2">Chwazi Pakè</label>
+                <div className="grid grid-cols-2 gap-3">
+                  {[
+                    { diamonds: 100, price: 250 },
+                    { diamonds: 310, price: 750 },
+                    { diamonds: 520, price: 1200 },
+                    { diamonds: 1080, price: 2500 }
+                  ].map((pkg, index) => (
+                    <button 
+                      key={index} 
+                      type="button"
+                      className="p-3 border-2 rounded-lg text-center hover:border-purple-500 transition-colors"
+                    >
+                      <div className="font-semibold">{pkg.diamonds} 💎</div>
+                      <div className="text-sm text-green-600">HTG {pkg.price}</div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <button type="submit" className="w-full bg-purple-600 text-white py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors">
+                Konfime Top-up
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
+  const renderExchangePage = () => (
+    <div className="space-y-6">
+      <div className="flex justify-between items-center">
+        <h2 className="text-2xl font-bold">Echanj Rapid</h2>
+        <div className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">
+          <Clock className="w-4 h-4 inline mr-1" />
+          2-5 minit
+        </div>
+      </div>
+
+      <div className="bg-white rounded-xl shadow-sm p-6">
+        <form className="space-y-6">
+          <div className="grid md:grid-cols-2 gap-6">
+            <div>
+              <label className="block text-sm font-medium mb-2">Depi</label>
+              <select className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option>Moncash</option>
+                <option>Natcash</option>
+                <option>Lajan Kache</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-2">Rive</label>
+              <select className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option>Natcash</option>
+                <option>Moncash</option>
+                <option>Lajan Kache</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium mb-2">Kantite w Vle Echanje</label>
+            <input 
+              type="number" 
+              placeholder="0.00"
+              className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <div className="bg-gray-50 p-4 rounded-lg">
+            <div className="flex justify-between items-center mb-2">
+              <span>Kantite w ap Resevwa:</span>
+              <span className="font-semibold text-lg">HTG 0.00</span>
+            </div>
+            <div className="flex justify-between items-center text-sm text-gray-600">
+              <span>Frè (2%):</span>
+              <span>HTG 0.00</span>
+            </div>
+          </div>
+
+          <button type="submit" className="w-full bg-blue-600 text-white py-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+            <RefreshCw className="w-5 h-5 inline mr-2" />
+            Kòmanse Echanj
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+
+  const renderTransferPage = () => (
+    <div className="space-y-6">
+      <div className="flex justify-between items-center">
+        <h2 className="text-2xl font-bold">Transfert ak Resevwa Lajan</h2>
+        <div className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">
+          <Globe className="w-4 h-4 inline mr-1" />
+          12+ Metòd Disponib
+        </div>
+      </div>
+
+      <div className="bg-gradient-to-r from-green-500 via-blue-500 to-purple-500 text-white p-6 rounded-xl">
+        <h3 className="text-xl font-semibold mb-4">🔥 Metòd Pi Popilè Yo</h3>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {transferMethods.filter(m => m.popular).map((method) => (
+            <button 
+              key={method.id}
+              onClick={() => setSelectedService({type: 'transfer', method})}
+              className="bg-white bg-opacity-20 p-4 rounded-lg hover:bg-white hover:bg-opacity-30 transition-colors text-center"
+            >
+              <div className="text-3xl mb-2">{method.logo}</div>
+              <p className="font-semibold text-sm">{method.name}</p>
+              <p className="text-xs opacity-75">{method.fee} • {method.time}</p>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="bg-white rounded-xl shadow-sm p-6">
+        <h3 className="text-lg font-semibold mb-4">Chwazi Metòd Transfert</h3>
+        <div className="grid md:grid-cols-2 gap-4">
+          {transferMethods.map((method) => (
+            <button 
+              key={method.id}
+              className="p-4 border-2 rounded-lg text-left hover:border-blue-500 transition-colors border-blue-200 bg-blue-50"
+              onClick={() => setSelectedService({type: 'transfer', method})}
+            >
+              <div className="flex items-center space-x-3 mb-2">
+                <span className="text-2xl">{method.logo}</span>
+                <div>
+                  <h4 className="font-semibold">{method.name}</h4>
+                  <span className="text-xs bg-green-100 text-green-600 px-2 py-1 rounded-full">Popilè</span>
+                </div>
+              </div>
+              <p className="text-sm text-gray-600 mb-2">{method.description}</p>
+              <div className="flex justify-between text-sm">
+                <span>Frè: <strong>{method.fee}</strong></span>
+                <span>Tan: <strong>{method.time}</strong></span>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {selectedService?.type === 'transfer' && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-xl max-w-2xl w-full p-6 max-h-screen overflow-y-auto">
+            <div className="flex justify-between items-center mb-6">
+              <div className="flex items-center space-x-3">
+                <span className="text-3xl">{selectedService.method.logo}</span>
+                <h3 className="text-xl font-semibold">{selectedService.method.name}</h3>
+              </div>
+              <button onClick={() => setSelectedService(null)}>
+                <X className="w-6 h-6 text-gray-500" />
+              </button>
+            </div>
+            
+            <form className="space-y-6">
+              <div className="bg-blue-50 p-4 rounded-lg">
+                <label className="block text-sm font-medium mb-2">Kantite w Vle Voye</label>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <input 
+                      type="number" 
+                      placeholder="0.00"
+                      className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    />
+                    <span className="text-sm text-gray-500">HTG (Gourde)</span>
+                  </div>
+                  <div>
+                    <input 
+                      type="number" 
+                      placeholder="0.00"
+                      className="w-full px-4 py-3 border rounded-lg bg-gray-100" 
+                      readOnly
+                    />
+                    <span className="text-sm text-gray-500">USD/EUR/CAD</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h4 className="font-semibold mb-3">Enfòmasyon Moun k ap Resevwa a</h4>
+                <div className="grid md:grid-cols-2 gap-4">
+                  <input type="text" placeholder="Nom konplè" className="px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                  <input type="tel" placeholder="Telefòn" className="px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                  <input type="email" placeholder="Email" className="px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                  <input type="text" placeholder="Adres" className="px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+              </div>
+
+              <button type="submit" className="w-full bg-blue-600 text-white py-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                <Send className="w-5 h-5 inline mr-2" />
+                Konfime Transfert
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+
+      <div className="bg-white rounded-xl shadow-sm p-6">
+        <h3 className="text-lg font-semibold mb-4">Transfert Resan Yo</h3>
+        <div className="space-y-3">
+          {transactions.filter(t => t.type === 'transfer').map((transaction) => (
+            <div key={transaction.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+              <div className="flex items-center space-x-3">
+                <div className="p-2 bg-green-100 text-green-600 rounded-lg">
+                  <Send className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="font-medium">{transaction.method} → {transaction.recipient}</p>
+                  <p className="text-sm text-gray-500">{transaction.date}</p>
+                </div>
+              </div>
+              <div className="text-right">
+                <p className="font-semibold">HTG {transaction.amount.toLocaleString()}</p>
+                <span className={`text-xs px-2 py-1 rounded-full ${
+                  transaction.status === 'completed' ? 'bg-green-100 text-green-600' : 'bg-yellow-100 text-yellow-600'
+                }`}>
+                  {transaction.status === 'completed' ? '✅ Konplè' : '⏳ An Kous'}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
+  const renderHistoryPage = () => (
+    <div className="space-y-6">
+      <div className="flex justify-between items-center">
+        <h2 className="text-2xl font-bold">Istwa Tranzaksyon</h2>
+        <button className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+          <Download className="w-4 h-4" />
+          <span>Ekspoute</span>
+        </button>
+      </div>
+
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="bg-white p-4 rounded-lg shadow-sm">
+          <div className="flex items-center space-x-2 mb-2">
+            <Gamepad2 className="w-5 h-5 text-purple-600" />
+            <span className="text-sm font-medium">Gaming</span>
+          </div>
+          <div className="text-2xl font-bold">HTG 1,250</div>
+          <div className="text-sm text-gray-500">Mwa sa a</div>
+        </div>
+        
+        <div className="bg-white p-4 rounded-lg shadow-sm">
+          <div className="flex items-center space-x-2 mb-2">
+            <RefreshCw className="w-5 h-5 text-blue-600" />
+            <span className="text-sm font-medium">Echanj</span>
+          </div>
+          <div className="text-2xl font-bold">HTG 8,750</div>
+          <div className="text-sm text-gray-500">Mwa sa a</div>
+        </div>
+        
+        <div className="bg-white p-4 rounded-lg shadow-sm">
+          <div className="flex items-center space-x-2 mb-2">
+            <Globe className="w-5 h-5 text-green-600" />
+            <span className="text-sm font-medium">Transfert</span>
+          </div>
+          <div className="text-2xl font-bold">HTG 13,700</div>
+          <div className="text-sm text-gray-500">Mwa sa a</div>
+        </div>
+        
+        <div className="bg-white p-4 rounded-lg shadow-sm">
+          <div className="flex items-center space-x-2 mb-2">
+            <TrendingUp className="w-5 h-5 text-orange-600" />
+            <span className="text-sm font-medium">Total</span>
+          </div>
+          <div className="text-2xl font-bold">HTG 23,700</div>
+          <div className="text-sm text-green-600">+15% vs mwa pase</div>
+        </div>
+      </div>
+
+      <div className="bg-white rounded-xl shadow-sm p-6">
+        <h3 className="text-lg font-semibold mb-4">Tout Tranzaksyon Yo</h3>
+        <div className="space-y-3">
+          {transactions.map((transaction) => (
+            <div key={transaction.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
+              <div className="flex items-center space-x-4">
+                <div className={`p-2 rounded-lg ${
+                  transaction.type === 'gaming' ? 'bg-purple-100 text-purple-600' :
+                  transaction.type === 'exchange' ? 'bg-blue-100 text-blue-600' :
+                  'bg-green-100 text-green-600'
+                }`}>
+                  {transaction.type === 'gaming' ? <Gamepad2 className="w-4 h-4" /> :
+                   transaction.type === 'exchange' ? <RefreshCw className="w-4 h-4" /> :
+                   <Globe className="w-4 h-4" />}
+                </div>
+                <div>
+                  <p className="font-medium">
+                    {transaction.type === 'gaming' ? transaction.game :
+                     transaction.type === 'exchange' ? `${transaction.from} → ${transaction.to}` :
+                     `${transaction.method} → ${transaction.recipient}`}
+                  </p>
+                  <p className="text-sm text-gray-500">{transaction.date} • Frè: HTG {transaction.fee}</p>
+                </div>
+              </div>
+              <div className="text-right">
+                <p className="font-semibold">HTG {transaction.amount.toLocaleString()}</p>
+                <span className={`text-xs px-2 py-1 rounded-full ${
+                  transaction.status === 'completed' ? 'bg-green-100 text-green-600' :
+                  transaction.status === 'pending' ? 'bg-yellow-100 text-yellow-600' :
+                  'bg-red-100 text-red-600'
+                }`}>
+                  {transaction.status === 'completed' ? 'Konplè' :
+                   transaction.status === 'pending' ? 'An Kous' : 'Echwe'}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {renderHeader()}
+      
+      <main className="max-w-7xl mx-auto px-4 py-8">
+        {currentPage === 'home' && renderHomePage()}
+        {currentPage === 'gaming' && renderGamingPage()}
+        {currentPage === 'exchange' && renderExchangePage()}
+        {currentPage === 'transfer' && renderTransferPage()}
+        {currentPage === 'history' && renderHistoryPage()}
+      </main>
+
+      <footer className="bg-gray-800 text-white mt-12">
+        <div className="max-w-7xl mx-auto px-4 py-8">
+          <div className="grid md:grid-cols-4 gap-8">
+            <div>
+              <div className="flex items-center space-x-2 mb-4">
+                <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                  <DollarSign className="w-5 h-5" />
+                </div>
+                <span className="font-bold text-xl">CashMax Haiti</span>
+              </div>
+              <p className="text-gray-400 text-sm mb-4">
+                Platfòm ki pi konplè pou gaming, echanj ak transfert lajan nan Ayiti.
+              </p>
+            </div>
+
+            <div>
+              <h4 className="font-semibold mb-4">Sèvis Yo</h4>
+              <ul className="space-y-2 text-sm text-gray-400">
+                <li>Gaming Top-up</li>
+                <li>Echanj Dijital</li>
+                <li>Transfert Entènasyonal</li>
+                <li>API pou Biznis</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-semibold mb-4">Konpani an</h4>
+              <ul className="space-y-2 text-sm text-gray-400">
+                <li>Sou Nou</li>
+                <li>Karayè</li>
+                <li>Patnè</li>
+                <li>Blog</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-semibold mb-4">Sipò</h4>
+              <ul className="space-y-2 text-sm text-gray-400">
+                <li>Kominikasyon</li>
+                <li>FAQ</li>
+                <li>Chat Live</li>
+                <li>Email: support@cashmax.ht</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="border-t border-gray-700 mt-8 pt-8 flex justify-between items-center">
+            <p className="text-gray-400 text-sm">© 2024 CashMax Haiti. Tout dwa rezève.</p>
+            <div className="flex space-x-4">
+              <span className="text-gray-400 text-sm">Sekirize ak:</span>
+              <div className="flex space-x-2">
+                <span className="bg-gray-700 px-2 py-1 rounded text-xs">SSL</span>
+                <span className="bg-gray-700 px-2 py-1 rounded text-xs">BRH</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <button className="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-full shadow-lg hover:shadow-xl transition-shadow flex items-center justify-center">
+        <MessageSquare className="w-6 h-6" />
+      </button>
+    </div>
+  );
+};
+
+export default CashMaxHaitiApp;
